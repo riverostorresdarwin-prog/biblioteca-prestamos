@@ -6,7 +6,7 @@ Autor: Darwin Alexis Riveros Torres.
 ## Tecnologías
 - Frontend: HTML5, CSS3, JavaScript (Fetch API)
 - Backend: Node.js + Express
-- Base de datos: MySQL (administrada con phpMyAdmin / XAMPP)
+- Base de datos: MySQL (administrada con MySQL Workbench)
 
 ## Estructura
 ```
@@ -21,9 +21,14 @@ biblioteca-prestamos/
 ```
 
 ## Cómo ejecutarlo
-1. Inicie Apache y MySQL en XAMPP.
-2. En phpMyAdmin, pestaña **SQL**, ejecute el contenido de `database.sql`.
-3. Revise usuario y contraseña en `app.js` (por defecto `root` sin contraseña).
+1. Verifique que el servicio MySQL esté iniciado y abra MySQL Workbench.
+2. Ejecute el contenido de `database.sql` y luego cree el usuario de la aplicación:
+   ```sql
+   CREATE USER 'biblioteca_app'@'localhost' IDENTIFIED BY 'Biblio2026*';
+   GRANT ALL PRIVILEGES ON biblioteca_db.* TO 'biblioteca_app'@'localhost';
+   FLUSH PRIVILEGES;
+   ```
+3. Revise usuario y contraseña en `app.js`.
 4. En la terminal de VS Code, dentro de la carpeta del proyecto:
    ```
    npm install
