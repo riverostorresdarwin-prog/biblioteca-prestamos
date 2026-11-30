@@ -1,0 +1,15 @@
+{
+  "name": "biblioteca-prestamos",
+  "version": "1.0.0",
+  "description": "Mi primera aplicación web: registro de préstamos de libros (HTML, CSS, JavaScript, Node.js, Express y MySQL)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "Darwin Alexis Riveros Torres",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

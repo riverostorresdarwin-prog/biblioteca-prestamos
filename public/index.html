@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Préstamos de Libros</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Registro de Préstamos de Libros</h1>
+    <p>Biblioteca universitaria · Módulo de préstamos</p>
+  </header>
+
+  <main class="contenedor">
+    <!-- Formulario de registro (frontend) -->
+    <section class="tarjeta">
+      <h2>Nuevo préstamo</h2>
+      <form id="prestamoForm" novalidate>
+        <label for="nombre">Nombre del Estudiante:</label>
+        <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Ej.: Juan Pérez" required>
+
+        <label for="titulo">Título del Libro:</label>
+        <input type="text" id="titulo" name="titulo" maxlength="150" placeholder="Ej.: Cien años de soledad" required>
+
+        <div class="fila">
+          <div>
+            <label for="fecha_prestamo">Fecha de Préstamo:</label>
+            <input type="date" id="fecha_prestamo" name="fecha_prestamo" required>
+          </div>
+          <div>
+            <label for="fecha_devolucion">Fecha de Devolución:</label>
+            <input type="date" id="fecha_devolucion" name="fecha_devolucion" required>
+          </div>
+        </div>
+
+        <input type="button" id="btnRegistrar" value="Registrar Préstamo" onclick="registrarPrestamo()">
+      </form>
+
+      <!-- Zona de mensajes para el usuario -->
+      <div id="mensaje" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Listado de préstamos leídos desde la base de datos -->
+    <section class="tarjeta">
+      <h2>Préstamos registrados</h2>
+      <div class="tabla-scroll">
+        <table id="tablaPrestamos">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Estudiante</th>
+              <th>Libro</th>
+              <th>Préstamo</th>
+              <th>Devolución</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="5" class="vacio">Cargando...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">Desarrollo de Software Orientado a la Web · UNIMINUTO</footer>
+
+  <script src="conexion.js"></script>
+</body>
+</html>
