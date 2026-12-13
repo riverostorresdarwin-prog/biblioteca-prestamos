@@ -4,60 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registro de Préstamos de Libros</title>
-  <link rel="stylesheet" href="estilos.css">
+  <!-- Paso 3 del anexo: vinculación de la hoja de estilos -->
+  <link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 <body>
   <header class="encabezado">
-    <h1>Registro de Préstamos de Libros</h1>
-    <p>Biblioteca universitaria · Módulo de préstamos</p>
+    <div class="marca">
+      <span class="icono" aria-hidden="true">📚</span>
+      <div>
+        <p class="marca-titulo">Registro de Préstamos de Libros</p>
+        <p class="marca-sub">Biblioteca universitaria · Módulo de préstamos</p>
+      </div>
+    </div>
+    <nav aria-label="Secciones">
+      <a href="#prestamoForm" class="activo">Nuevo préstamo</a>
+      <a href="#listado">Préstamos registrados</a>
+    </nav>
   </header>
 
   <main class="contenedor">
-    <!-- Formulario de registro (frontend) -->
-    <section class="tarjeta">
-      <h2>Nuevo préstamo</h2>
-      <form id="prestamoForm" novalidate>
-        <label for="nombre">Nombre del Estudiante:</label>
-        <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Ej.: Juan Pérez" required>
+    <form id="prestamoForm" novalidate>
+      <h1>Nuevo préstamo</h1>
 
-        <label for="titulo">Título del Libro:</label>
-        <input type="text" id="titulo" name="titulo" maxlength="150" placeholder="Ej.: Cien años de soledad" required>
+      <label for="nombre">Nombre del Estudiante:</label>
+      <input type="text" id="nombre" name="nombre" maxlength="100" placeholder="Ej.: Juan Pérez" required>
 
-        <div class="fila">
-          <div>
-            <label for="fecha_prestamo">Fecha de Préstamo:</label>
-            <input type="date" id="fecha_prestamo" name="fecha_prestamo" required>
-          </div>
-          <div>
-            <label for="fecha_devolucion">Fecha de Devolución:</label>
-            <input type="date" id="fecha_devolucion" name="fecha_devolucion" required>
-          </div>
+      <label for="titulo">Título del Libro:</label>
+      <input type="text" id="titulo" name="titulo" maxlength="150" placeholder="Ej.: Cien años de soledad" required>
+
+      <div class="fila-fechas">
+        <div>
+          <label for="fecha_prestamo">Fecha de Préstamo:</label>
+          <input type="date" id="fecha_prestamo" name="fecha_prestamo" required>
         </div>
+        <div>
+          <label for="fecha_devolucion">Fecha de Devolución:</label>
+          <input type="date" id="fecha_devolucion" name="fecha_devolucion" required>
+        </div>
+      </div>
 
-        <input type="button" id="btnRegistrar" value="Registrar Préstamo" onclick="registrarPrestamo()">
-      </form>
+      <input type="submit" id="btnRegistrar" value="Registrar Préstamo">
+      <div id="mensaje" aria-live="polite"></div>
+    </form>
 
-      <!-- Zona de mensajes para el usuario -->
-      <div id="mensaje" role="status" aria-live="polite"></div>
-    </section>
-
-    <!-- Listado de préstamos leídos desde la base de datos -->
-    <section class="tarjeta">
-      <h2>Préstamos registrados</h2>
+    <section id="listado" class="tarjeta">
+      <div class="tarjeta-encabezado">
+        <h2>Préstamos registrados</h2>
+        <span id="contador" class="insignia">0</span>
+      </div>
       <div class="tabla-scroll">
         <table id="tablaPrestamos">
           <thead>
-            <tr>
-              <th>#</th>
-              <th>Estudiante</th>
-              <th>Libro</th>
-              <th>Préstamo</th>
-              <th>Devolución</th>
-            </tr>
+            <tr><th>#</th><th>Estudiante</th><th>Libro</th><th>Préstamo</th><th>Devolución</th></tr>
           </thead>
-          <tbody>
-            <tr><td colspan="5" class="vacio">Cargando...</td></tr>
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
     </section>

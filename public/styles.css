@@ -1,0 +1,412 @@
+/* =========================================================
+   PARTE 1. ESTILOS BASE DEL ANEXO (DSOWIS_TF8)
+   ========================================================= */
+
+/* Estilos generales para el formulario */
+form {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f4f4f4;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilos para etiquetas de campo */
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* Estilos para campos de entrada de texto */
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 16px;
+}
+
+/* Estilos para el botón de envío */
+input[type="submit"] {
+  background-color: #007BFF;
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 3px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Cambio de color al pasar el cursor sobre el botón de envío */
+input[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+/* Estilos para la div de mensajes de respuesta */
+#mensaje {
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+/* Estilos para el título del formulario */
+h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   PARTE 2. ESTILOS ADICIONALES (MEJORAS PROPIAS)
+   ========================================================= */
+
+/* 2.1 Variables: la paleta se define una sola vez y se reutiliza */
+:root {
+  --primario: #1f4e79;        /* azul institucional del encabezado */
+  --primario-claro: #2e75b6;
+  --acento: #007BFF;          /* azul del anexo para el botón */
+  --acento-oscuro: #0056b3;
+  --fondo: #eef3f8;
+  --superficie: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borde: #ccc;
+  --exito-fondo: #e6f4ea;
+  --exito: #1e6b34;
+  --error-fondo: #fdecea;
+  --error: #b42318;
+  --radio: 10px;
+  --sombra: 0 4px 14px rgba(31, 78, 121, 0.12);
+}
+
+/* 2.2 Reinicio básico: el ancho incluye padding y borde */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2.3 Cuerpo: tipografía legible, fondo suave y pie siempre abajo */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texto);
+  background: linear-gradient(180deg, #dce8f5 0%, var(--fondo) 300px);
+}
+
+/* 2.4 Encabezado con marca y navegación (Flexbox) */
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 40px;
+  background: linear-gradient(90deg, var(--primario), var(--primario-claro));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icono {
+  font-size: 30px;
+}
+
+.marca-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.marca-sub {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.encabezado nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 8px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
+
+.encabezado nav a:hover,
+.encabezado nav a.activo {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* 2.5 Distribución: formulario y tabla lado a lado (CSS Grid) */
+.contenedor {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 20px;
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  align-items: start;
+  gap: 28px;
+}
+
+/* Permite que la tabla se desplace dentro de su tarjeta en lugar de ensanchar la página */
+.contenedor > * {
+  min-width: 0;
+}
+
+/* 2.6 El formulario del anexo se convierte en una tarjeta */
+form {
+  max-width: 420px;
+  width: 100%;
+  margin: 0;
+  padding: 26px;
+  background-color: var(--superficie);
+  border: none;
+  border-top: 5px solid var(--acento);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--primario);
+  text-align: left;
+  font-size: 22px;
+}
+
+label {
+  font-size: 14px;
+  color: var(--texto);
+}
+
+/* 2.7 Fechas en dos columnas para ahorrar espacio */
+.fila-fechas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* 2.8 Campos: transición suave y resaltado al recibir el foco */
+input[type="text"],
+input[type="date"] {
+  font-family: inherit;
+  color: var(--texto);
+  background-color: #fbfcfe;
+  border-radius: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+  outline: none;
+  border-color: var(--acento);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.22);
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+/* Campo marcado por conexion.js cuando la validación falla */
+input.invalido {
+  border-color: var(--error);
+  background-color: var(--error-fondo);
+}
+
+/* 2.9 Botón del anexo: ancho completo, animación y estado "procesando" */
+input[type="submit"] {
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+input[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+input[type="submit"]:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+input[type="submit"]:disabled {
+  background-color: #9bbbe0;
+  cursor: wait;
+}
+
+/* 2.10 Mensajes: oculto si está vacío; verde si es éxito, rojo si es error */
+#mensaje:empty {
+  display: none;
+}
+
+#mensaje.exito {
+  background-color: var(--exito-fondo);
+  color: var(--exito);
+  border-left: 5px solid var(--exito);
+}
+
+#mensaje.error {
+  background-color: var(--error-fondo);
+  color: var(--error);
+  border-left: 5px solid var(--error);
+}
+
+/* 2.11 Tarjeta de préstamos registrados */
+.tarjeta {
+  background-color: var(--superficie);
+  border-radius: var(--radio);
+  padding: 22px;
+  box-shadow: var(--sombra);
+}
+
+.tarjeta-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tarjeta h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--primario);
+}
+
+/* Insignia con el número de préstamos */
+.insignia {
+  min-width: 32px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: #e0ecfa;
+  color: var(--primario);
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 2.12 Tabla: encabezado de color, filas alternas y resaltado */
+.tabla-scroll {
+  overflow-x: auto; /* en pantallas pequeñas la tabla se desplaza sin romper el diseño */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  background-color: var(--primario);
+  color: #fff;
+  text-align: left;
+  padding: 10px;
+  white-space: nowrap;
+}
+
+th:first-child {
+  border-top-left-radius: 6px;
+}
+
+th:last-child {
+  border-top-right-radius: 6px;
+}
+
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: top;
+}
+
+td:nth-child(3) {
+  min-width: 150px; /* el título del libro no queda en una columna angosta */
+}
+
+td:nth-child(4),
+td:nth-child(5) {
+  white-space: nowrap; /* las fechas no se parten en dos líneas */
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f6f9fc;
+}
+
+tbody tr:hover {
+  background-color: #e8f1ff;
+}
+
+td.vacio {
+  text-align: center;
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+/* 2.13 Pie de página */
+.pie {
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+/* 2.14 Diseño adaptable (responsive) */
+@media (max-width: 860px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+    padding: 20px 14px;
+  }
+
+  form {
+    max-width: none;
+  }
+
+  .encabezado {
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+  }
+
+  .encabezado nav a {
+    margin: 0 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .fila-fechas {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .marca-titulo {
+    font-size: 18px;
+  }
+}
+
+/* 2.15 Accesibilidad: respetar a quien prefiere menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
