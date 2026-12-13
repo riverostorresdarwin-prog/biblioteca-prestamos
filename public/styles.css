@@ -653,3 +653,9 @@ input[type="password"]:focus {
     margin-top: 28px;
   }
 }
+
+/* 3.8 Campos de contraseña con error (va al final para ganarle a la regla 3.1) */
+input[type="password"].invalido {
+  border-color: var(--error);
+  background-color: var(--error-fondo);
+}
