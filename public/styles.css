@@ -410,3 +410,246 @@ td.vacio {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   PARTE 3. INICIO DE SESIÓN Y REGISTRO DE USUARIOS
+   ========================================================= */
+
+/* 3.1 Los campos de contraseña se ven igual que los de texto del anexo */
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--texto);
+  background-color: #fbfcfe;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--acento);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.22);
+}
+
+/* 3.2 Página de acceso: tarjeta centrada en la pantalla */
+.pagina-acceso {
+  justify-content: center;
+  background: linear-gradient(160deg, var(--primario) 0%, var(--primario-claro) 45%, var(--fondo) 45%);
+}
+
+.acceso {
+  width: 100%;
+  max-width: 420px;
+  margin: 40px auto 0;
+  padding: 0 16px;
+}
+
+.acceso-marca {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.acceso-marca .icono {
+  font-size: 44px;
+}
+
+.acceso-titulo {
+  margin: 6px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.acceso-sub {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.acceso form {
+  max-width: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: none;
+}
+
+.acceso h1 {
+  font-size: 20px;
+}
+
+/* 3.3 Pestañas "Iniciar sesión" / "Crear cuenta" */
+.pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--superficie);
+  border-radius: var(--radio) var(--radio) 0 0;
+  overflow: hidden;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pestana {
+  padding: 14px;
+  border: none;
+  border-top: 5px solid #d6e2f0;
+  background-color: #f3f6fa;
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pestana:hover {
+  color: var(--primario);
+}
+
+.pestana.activa {
+  background-color: var(--superficie);
+  color: var(--primario);
+  border-top-color: var(--acento);
+}
+
+.pestana:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: -3px;
+}
+
+/* Formulario que no está activo */
+.oculto {
+  display: none;
+}
+
+/* 3.4 Campo de contraseña con botón para mostrarla */
+.campo-clave {
+  position: relative;
+}
+
+.campo-clave input {
+  padding-right: 46px;
+}
+
+.ver-clave {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 34px;
+  height: 32px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.5;
+}
+
+.ver-clave:hover,
+.ver-clave.activo {
+  opacity: 1;
+  background-color: #eef3f8;
+}
+
+/* 3.5 Mensajes de la página de acceso (mismo estilo que #mensaje) */
+.mensaje {
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 3px;
+  font-weight: bold;
+}
+
+.mensaje:empty {
+  display: none;
+}
+
+.mensaje.exito {
+  background-color: var(--exito-fondo);
+  color: var(--exito);
+  border-left: 5px solid var(--exito);
+}
+
+.mensaje.error {
+  background-color: var(--error-fondo);
+  color: var(--error);
+  border-left: 5px solid var(--error);
+}
+
+/* 3.6 Usuario conectado y botón "Cerrar sesión" en el encabezado */
+.encabezado nav {
+  margin-left: auto;
+}
+
+.usuario-sesion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 14px;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fff;
+  color: var(--primario);
+  font-weight: 700;
+}
+
+.btn-salir {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-salir:hover {
+  background-color: #fff;
+  color: var(--primario);
+}
+
+.btn-salir:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+/* 3.7 Ajustes para celular */
+@media (max-width: 860px) {
+  .encabezado nav {
+    margin-left: 0;
+  }
+
+  .usuario-sesion {
+    width: 100%;
+    justify-content: center;
+    padding-left: 0;
+    padding-top: 10px;
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+  }
+}
+
+@media (max-width: 600px) {
+  /* En celular la tarjeta va arriba y el fondo azul es una franja recta */
+  .pagina-acceso {
+    justify-content: flex-start;
+    background: linear-gradient(180deg, var(--primario) 0, var(--primario-claro) 230px, var(--fondo) 230px);
+  }
+
+  .acceso {
+    margin-top: 28px;
+  }
+}

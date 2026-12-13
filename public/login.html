@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | Préstamos de Libros</title>
+  <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body class="pagina-acceso">
+  <main class="acceso">
+    <div class="acceso-marca">
+      <span class="icono" aria-hidden="true">📚</span>
+      <p class="acceso-titulo">Registro de Préstamos de Libros</p>
+      <p class="acceso-sub">Biblioteca universitaria · Módulo de préstamos</p>
+    </div>
+
+    <div class="pestanas" role="tablist">
+      <button type="button" class="pestana activa" id="tabLogin" role="tab" aria-selected="true">Iniciar sesión</button>
+      <button type="button" class="pestana" id="tabRegistro" role="tab" aria-selected="false">Crear cuenta</button>
+    </div>
+
+    <!-- Formulario de inicio de sesión -->
+    <form id="formLogin" novalidate>
+      <h1>Iniciar sesión</h1>
+
+      <label for="loginUsuario">Usuario:</label>
+      <input type="text" id="loginUsuario" autocomplete="username" placeholder="Ej.: darwin.riveros" required>
+
+      <label for="loginClave">Contraseña:</label>
+      <div class="campo-clave">
+        <input type="password" id="loginClave" autocomplete="current-password" placeholder="Su contraseña" required>
+        <button type="button" class="ver-clave" data-para="loginClave" aria-label="Mostrar contraseña">👁</button>
+      </div>
+
+      <input type="submit" id="btnLogin" value="Entrar">
+      <div id="mensajeLogin" class="mensaje" aria-live="polite"></div>
+    </form>
+
+    <!-- Formulario de registro -->
+    <form id="formRegistro" class="oculto" novalidate>
+      <h1>Crear cuenta</h1>
+
+      <label for="regNombre">Nombre completo:</label>
+      <input type="text" id="regNombre" maxlength="100" autocomplete="name" placeholder="Ej.: Darwin Riveros" required>
+
+      <label for="regUsuario">Usuario:</label>
+      <input type="text" id="regUsuario" maxlength="50" autocomplete="username" placeholder="Mínimo 4 caracteres, sin espacios" required>
+
+      <label for="regClave">Contraseña:</label>
+      <div class="campo-clave">
+        <input type="password" id="regClave" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required>
+        <button type="button" class="ver-clave" data-para="regClave" aria-label="Mostrar contraseña">👁</button>
+      </div>
+
+      <label for="regClave2">Confirmar contraseña:</label>
+      <input type="password" id="regClave2" autocomplete="new-password" placeholder="Repita la contraseña" required>
+
+      <input type="submit" id="btnRegistro" value="Crear cuenta">
+      <div id="mensajeRegistro" class="mensaje" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <footer class="pie">Desarrollo de Software Orientado a la Web · UNIMINUTO</footer>
+
+  <script src="login.js"></script>
+</body>
+</html>

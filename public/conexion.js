@@ -6,6 +6,15 @@ const cuerpoTabla = document.querySelector("#tablaPrestamos tbody");
 const contador = document.getElementById("contador");
 const campos = ["nombre", "titulo", "fecha_prestamo", "fecha_devolucion"];
 
+// Si el servidor responde 401 (sin sesión), se vuelve a la página de inicio de sesión
+function leerRespuesta(response) {
+  if (response.status === 401) {
+    window.location.href = "/login.html";
+    throw new Error("Sin sesión");
+  }
+  return response.json();
+}
+
 function mostrarMensaje(texto, tipo) {
   mensaje.textContent = texto;
   mensaje.className = tipo; // "exito" o "error" (colores definidos en styles.css)
@@ -48,7 +57,7 @@ function registrarPrestamo(evento) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   })
-    .then(response => response.json())
+    .then(leerRespuesta)
     .then(result => {
       if (result.success) {
         mostrarMensaje("Préstamo registrado exitosamente.", "exito");
@@ -68,9 +77,10 @@ function registrarPrestamo(evento) {
 
 function cargarPrestamos() {
   fetch("/api/prestamos")
-    .then(response => response.json())
+    .then(leerRespuesta)
     .then(respuesta => {
-const prestamos = Array.isArray(respuesta) ? respuesta : (respuesta.data || []);
+      // La API responde { success: true, data: [...] }
+      const prestamos = Array.isArray(respuesta) ? respuesta : (respuesta.data || []);
       cuerpoTabla.innerHTML = "";
       contador.textContent = prestamos.length;
       if (prestamos.length === 0) {
@@ -91,8 +101,26 @@ const prestamos = Array.isArray(respuesta) ? respuesta : (respuesta.data || []);
     .catch(() => mostrarMensaje("No se pudo cargar el listado de préstamos.", "error"));
 }
 
+// Muestra el nombre del usuario que inició sesión en el encabezado
+function cargarSesion() {
+  fetch("/api/sesion")
+    .then(leerRespuesta)
+    .then(sesion => {
+      document.getElementById("usuarioActual").textContent = sesion.nombre;
+      document.getElementById("avatar").textContent = sesion.nombre.trim().charAt(0).toUpperCase();
+    })
+    .catch(() => {});
+}
+
+function cerrarSesion() {
+  fetch("/api/logout", { method: "POST" })
+    .finally(() => (window.location.href = "/login.html"));
+}
+
 function prepararFechas() {
-  const hoy = new Date().toISOString().slice(0, 10);
+  // Fecha local (toISOString usa la hora UTC y después de las 7 p. m. en Colombia daría el día siguiente)
+  const ahora = new Date();
+  const hoy = new Date(ahora.getTime() - ahora.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const fPrestamo = document.getElementById("fecha_prestamo");
   const fDevolucion = document.getElementById("fecha_devolucion");
   fPrestamo.value = hoy;
@@ -104,8 +132,10 @@ document.getElementById("fecha_prestamo").addEventListener("change", e => {
 });
 campos.forEach(id => document.getElementById(id).addEventListener("input", e => e.target.classList.remove("invalido")));
 form.addEventListener("submit", registrarPrestamo);
+document.getElementById("btnSalir").addEventListener("click", cerrarSesion);
 
 document.addEventListener("DOMContentLoaded", () => {
+  cargarSesion();
   prepararFechas();
   cargarPrestamos();
 });
