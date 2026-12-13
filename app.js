@@ -12,7 +12,7 @@ const port = 3000;
 const db = mysql.createConnection({
   host: 'localhost',          // Servidor MySQL
   user: 'biblioteca_app',
-  password: 'Biblio2026*',
+  password: 'TU_CONTRASEÑA',
   database: 'biblioteca_db'   // Base de datos creada con database.sql
 });
 
