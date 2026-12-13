@@ -16,7 +16,7 @@ biblioteca-prestamos/
 ├── database.sql      # Script de creación de la base de datos y tabla
 └── public/
     ├── index.html    # Formulario y tabla de préstamos
-    ├── estilos.css   # Estilos y diseño receptivo
+    ├── styles.css    # Estilos y diseño receptivo
     └── conexion.js   # Lógica del cliente (validación y fetch)
 ```
 
@@ -24,7 +24,7 @@ biblioteca-prestamos/
 1. Verifique que el servicio MySQL esté iniciado y abra MySQL Workbench.
 2. Ejecute el contenido de `database.sql` y luego cree el usuario de la aplicación:
    ```sql
-   CREATE USER 'biblioteca_app'@'localhost' IDENTIFIED BY 'Biblio2026*';
+   CREATE USER 'biblioteca_app'@'localhost' IDENTIFIED BY 'TU_CONTRASEÑA';
    GRANT ALL PRIVILEGES ON biblioteca_db.* TO 'biblioteca_app'@'localhost';
    FLUSH PRIVILEGES;
    ```
@@ -41,3 +41,13 @@ biblioteca-prestamos/
 |---|---|---|
 | POST | /api/registrar_prestamo | Registra un préstamo (JSON) |
 | GET | /api/prestamos | Lista los préstamos registrados |
+
+## Semana 8: Personalizando mi desarrollo web
+
+Taller *Personalizando mi desarrollo web*: se creó la hoja de estilos `public/styles.css` siguiendo el anexo DSOWIS_TF8.
+
+- **Parte 1:** código base del anexo (estilos para `form`, `label`, campos de texto y fecha, botón `submit`, `#mensaje` y `h1`).
+- **Parte 2:** mejoras propias: variables CSS, encabezado con Flexbox, distribución con CSS Grid, estados `:focus`, `:active` y `:disabled`, mensajes de éxito y error, tabla con filas alternas, diseño adaptable con media queries y `prefers-reduced-motion`.
+- El botón pasó a `<input type="submit">` para aplicar el estilo del anexo, y `conexion.js` usa el evento `submit` con `preventDefault()`.
+- Se reemplazó `estilos.css` por `styles.css`.
+- Probado en computador (`http://localhost:3000`) y en un celular Samsung Galaxy S25 Ultra en la misma red WiFi.
